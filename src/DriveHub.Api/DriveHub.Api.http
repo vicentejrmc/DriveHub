@@ -1,0 +1,6 @@
+@DriveHub.Api_HostAddress = http://localhost:5221
+
+GET {{DriveHub.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DriveHub.Api/DriveHub.Api.csproj" />
+  </Folder>
+</Solution>
