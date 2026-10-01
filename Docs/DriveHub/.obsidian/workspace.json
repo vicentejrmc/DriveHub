@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 - Planejamento/002 - Revisão-Planejamento.md",
+                "file": "02 - Dev-Módulos/M1 - Autenticação/Autenticacão.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "002 - Revisão-Planejamento"
+              "title": "Autenticacão"
             }
           }
         ]
@@ -190,8 +190,8 @@
   },
   "active": "6f7b515f0cd348cc",
   "lastOpenFiles": [
-    "01 - Planejamento/001 - Visão Geral.md",
     "01 - Planejamento/002 - Revisão-Planejamento.md",
+    "01 - Planejamento/001 - Visão Geral.md",
     "02 - Dev-Módulos/M10 - Configurações/Configurações.md",
     "02 - Dev-Módulos/M9 - Aluguéis/Aluguéis.md",
     "02 - Dev-Módulos/M8 - Taxas e Serviços/Taxas e Serviços.md",
