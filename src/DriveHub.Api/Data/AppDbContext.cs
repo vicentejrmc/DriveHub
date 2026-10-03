@@ -21,6 +21,19 @@ namespace DriveHub.Api.Data
                 db => new Cnpj(db)
                 );
 
+            modelBuilder.Entity<Usuario>()
+                .Property(u => u.Email)
+                .HasConversion(
+                vo => vo.Endereco,
+                db => new Email(db)
+                );
+
+            modelBuilder.Entity<Usuario>()
+               .Property(u => u.Senha)
+               .HasConversion(
+               vo => vo.Hash,
+               db => new Senha(db)
+               );
         }
     }
 
