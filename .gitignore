@@ -1,4 +1,112 @@
+# ========================================
+# Visual Studio / .NET
+# ========================================
 .vs/
-bin/
-obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+*.snupkg
+**/[Pp]ackages/**/content/
+**/[Pp]ackages/**/lib/
+
+# ========================================
+# User Secrets (CRÍTICO PARA SEGURANÇA)
+# ========================================
+# Impede que secrets vazem mesmo se estiverem dentro do projeto
+**/secrets.json
+**/*.secrets.json
+**/appsettings.*.local.json
+
+# ========================================
+# Variáveis de Ambiente
+# ========================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ========================================
+# Node.js / Angular (Frontend)
+# ========================================
 node_modules/
+dist/
+.angular/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ========================================
+# IDEs e Editores
+# ========================================
+.idea/
+*.swp
+*.swo
+*~
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ========================================
+# Docker
+# ========================================
+docker-compose.override.yml
+*.log
+
+# ========================================
+# Testes e Cobertura
+# ========================================
+**/[Tt]est[Rr]esults/
+**/[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# ========================================
+# Arquivos de Sistema
+# ========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ========================================
+# Banco de Dados Local
+# ========================================
+*.mdf
+*.ldf
+*.ndf
+*.sqlite
+*.db
+
+# ========================================
+# Chaves e Certificados
+# ========================================
+*.pfx
+*.key
+*.pem
+*.crt
