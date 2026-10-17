@@ -1,0 +1,20 @@
+### 1. Registrar Novo Usuário de Teste
+POST https://localhost:7272/api/auth/registrar
+Content-Type: application/json
+
+{
+  "nomeEmpresa": "Empresa Final",
+  "cnpj": "11222333000199",
+  "nomeUsuario": "adminfinal",
+  "email": "final@drivehub.com",
+  "senha": "Senha123!"
+}
+
+### 2. Login com o Novo Usuário
+POST https://localhost:7272/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "final@drivehub.com",
+  "senha": "Senha123!"
+}

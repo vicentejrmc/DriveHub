@@ -70,13 +70,18 @@ namespace DriveHub.Api.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
-            // PERFORMANCE: AsNoTracking() evita que o EF Core rastreie a entidade, 
-            // economizando memória e CPU, pois é apenas uma leitura.
-            var usuario = await _context.Usuarios
-                .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.Email.Endereco == dto.Usuario.ToLower() && u.Ativo);
+            var inputNormalizado = dto.Usuario.Trim().ToLower();
 
-            // SEGURANÇA: Mensagem genérica para evitar ataque de enumeração de usuários.
+            var usuariosAtivos = await _context.Usuarios
+                .AsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(u => u.Ativo)
+                .ToListAsync();
+
+            var usuario = usuariosAtivos.FirstOrDefault(u =>
+                u.NomeUsuario.Equals(inputNormalizado, StringComparison.OrdinalIgnoreCase) ||
+                u.Email.Endereco.Equals(inputNormalizado, StringComparison.OrdinalIgnoreCase));
+
             if (usuario == null || !usuario.Senha.VerificarSenha(dto.Senha))
             {
                 return Unauthorized(new { erro = "Usuário ou senha inválidos." });
@@ -84,7 +89,6 @@ namespace DriveHub.Api.Controllers
 
             var token = GerarTokenJwt(usuario);
 
-            // ARQUITETURA: Retorna apenas o DTO, nunca a entidade de domínio completa.
             return Ok(new AuthResponseDto
             {
                 Token = token,
@@ -104,10 +108,8 @@ namespace DriveHub.Api.Controllers
                 new Claim(JwtRegisteredClaimNames.Sub, usuario.Email.Endereco),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 
-                // ARQUITETURA: Claim essencial para o filtro global de Multi-Tenancy no AppDbContext.
                 new Claim("EmpresaId", usuario.EmpresaId.ToString()),
                 
-                // CONTRATO: Informa ao Frontend o perfil para gerenciar permissões de tela.
                 new Claim("Perfil", usuario.Perfil.ToString())
             };
 

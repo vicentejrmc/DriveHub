@@ -8,7 +8,11 @@ builder.Services.AddJwtAuthentication(builder.Configuration);
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c => c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+{ 
+    Title = "DriveHub.Api", Version = "v1" 
+}));
+
 builder.Services.AddControllers();
 
 var app = builder.Build();
@@ -17,7 +21,10 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("v1/swagger.json", "DriveHub.Api v1");
+    });
 }
 
 app.UseHttpsRedirection();

@@ -15,8 +15,12 @@
             if (textoPuro.Length < 8)
                 throw new ArgumentException("A senha deve ter pelo menos 8 caracteres.", nameof(textoPuro));
 
-
             Hash = BCrypt.Net.BCrypt.HashPassword(textoPuro);
+        }
+
+        public static Senha Restaurar(string hash)
+        {
+            return new Senha { Hash = hash };
         }
 
         public bool VerificarSenha(string textoPuro)

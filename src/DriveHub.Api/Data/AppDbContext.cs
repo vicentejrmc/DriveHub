@@ -37,7 +37,7 @@ namespace DriveHub.Api.Data
                .Property(u => u.Senha)
                .HasConversion(
                vo => vo.Hash,
-               db => new Senha(db)
+               db => Senha.Restaurar(db)
                );
 
             //FILTRO GLOBAL DE MULTI-TENANCY
