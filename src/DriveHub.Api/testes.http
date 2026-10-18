@@ -1,3 +1,6 @@
+@access_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmaW5hbEBkcml2ZWh1Yi5jb20iLCJqdGkiOiJlZmFkZDAzZi0wOGM0LTQyYzMtYjU2Yy0yM2Y1YTcxN2M5ZmUiLCJFbXByZXNhSWQiOiI1ODljNjkxOS0zODFhLTQxZjMtOTFkZS1mMTY3ZDEyNzQ2MmUiLCJQZXJmaWwiOiJBZG1pbmlzdHJhZG9yIiwiZXhwIjoxNzkyMzAxNjczLCJpc3MiOiJEcml2ZUh1Yi5BcGkiLCJhdWQiOiJEcml2ZUh1Yi5DbGllbnQifQ.KBUK9H5fuw2EHWaLJ8V_Kx13VA1IeaeHPCz6SxfCO9M
+
+
 ### 1. Registrar Novo Usuário de Teste
 POST https://localhost:7272/api/auth/registrar
 Content-Type: application/json
@@ -18,3 +21,7 @@ Content-Type: application/json
   "usuario": "final@drivehub.com",
   "senha": "Senha123!"
 }
+
+### 3. Teste de Logout (Com Token Válido)
+POST https://localhost:7272/api/auth/logout
+Authorization: Bearer {{access_token}}

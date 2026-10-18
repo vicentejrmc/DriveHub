@@ -3,6 +3,7 @@ using DriveHub.Api.Domain.Entities;
 using DriveHub.Api.Domain.Enums;
 using DriveHub.Api.Domain.ValueObjects;
 using DriveHub.Api.DTOs.Auth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -95,6 +96,15 @@ namespace DriveHub.Api.Controllers
                 NomeUsuario = usuario.NomeUsuario,
                 Perfil = usuario.Perfil.ToString()
             });
+        }
+
+        [HttpPost("logout")]
+        [Authorize]
+        public IActionResult Logout()
+        {
+            // Como estamos usando JWT, o logout é feito no lado do cliente.
+            // Aqui apenas retornar uma resposta de sucesso.
+            return Ok(new { mensagem = "Logout realizado com sucesso." });
         }
 
         private string GerarTokenJwt(Usuario usuario)

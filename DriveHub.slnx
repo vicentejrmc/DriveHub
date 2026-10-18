@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Itens de Solução/">
+    <File Path="global.json" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/DriveHub.Api/DriveHub.Api.csproj" />
   </Folder>
