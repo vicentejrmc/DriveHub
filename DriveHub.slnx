@@ -5,4 +5,5 @@
   <Folder Name="/src/">
     <Project Path="src/DriveHub.Api/DriveHub.Api.csproj" />
   </Folder>
+  <Project Path="tests/DriveHub.Api.Tests/DriveHub.Api.Tests.csproj" />
 </Solution>
