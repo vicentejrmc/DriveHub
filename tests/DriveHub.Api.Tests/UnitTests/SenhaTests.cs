@@ -24,7 +24,7 @@ namespace DriveHub.Api.Tests.UnitTests
         {
             var senhaVazia = "";
 
-            var act = () => new Senha(senhaVazia);
+            Action act = () => new Senha(senhaVazia);
 
             act.Should().Throw<ArgumentException>()
                 .WithMessage("*A senha não pode ser vazia.*");
@@ -36,7 +36,7 @@ namespace DriveHub.Api.Tests.UnitTests
         {
             var senhaCurta = "1234567";
 
-            var act = () => new Senha(senhaCurta);
+            Action act = () => new Senha(senhaCurta);
 
             act.Should().Throw<ArgumentException>()
                 .WithMessage("*A senha deve ter pelo menos 8 caracteres.*"); 
