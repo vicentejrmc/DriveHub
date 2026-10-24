@@ -17,6 +17,29 @@ namespace DriveHub.Api.Tests.UnitTests
         }
 
         [Fact]
+        public void CriarCnpj_ComCnpjInvalido_DeveLancarExcecao()
+        {
+            // final 6 é matematicamente incorrecto calculo (Modulo 11)
+            var cnpjComDigitoErrado = "12.345.678/0001-96"; 
+
+            Action act = () => new Cnpj(cnpjComDigitoErrado);
+
+            act.Should().Throw<ArgumentException>()
+                .WithMessage("*CNPJ inválido: falha na validação matemática.*");
+        }
+
+        [Fact]
+        public void CriarCnpj_ComSequenciaHomogenea_DeveLancarExcecao()
+        {
+            var cnpjHomogeneo = "11.111.111/1111-11";
+
+            Action act = () => new Cnpj(cnpjHomogeneo);
+
+            act.Should().Throw<ArgumentException>()
+                .WithMessage("*CNPJ válido não pode ser uma sequência homogênea.*");
+        }
+
+        [Fact]
         public void Criar_CnpjVazioOuNulo_DeveLancarExcecao()
         {
             var cnpjVazio = "";
