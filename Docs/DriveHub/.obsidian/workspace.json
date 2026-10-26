@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02 - Dev-Módulos/M1 - Autenticação/Autenticacão.md",
+                "file": "ADRs/ADR-002-WebApplicationFactoryEspecifica.md.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Autenticacão"
+              "title": "ADR-002-WebApplicationFactoryEspecifica.md"
             }
           }
         ]
@@ -41,12 +41,10 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false,
-                "showSearch": false,
-                "searchQuery": ""
+                "autoReveal": false
               },
               "icon": "lucide-folder-closed",
-              "title": "Explorador de arquivos"
+              "title": "Files"
             }
           },
           {
@@ -179,17 +177,20 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "switcher:Abrir a troca rápida": false,
-      "graph:Abrir visualização em gráfico": false,
-      "canvas:Criar novo canvas": false,
-      "daily-notes:Abrir a nota de hoje": false,
-      "templates:Inserir modelo": false,
-      "command-palette:Abrir paleta de comandos": false,
-      "bases:Criar nova base": false
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
     }
   },
-  "active": "6f7b515f0cd348cc",
+  "active": "5a51cfe138c17849",
   "lastOpenFiles": [
+    "ADRs/ADR-001-ValidacaoCnpjModulo11.md.md",
+    "ADRs/ADR-002-WebApplicationFactoryEspecifica.md.md",
+    "02 - Dev-Módulos/M1 - Autenticação/Autenticacão.md",
+    "ADRs",
     "01 - Planejamento/002 - Revisão-Planejamento.md",
     "01 - Planejamento/001 - Visão Geral.md",
     "02 - Dev-Módulos/M10 - Configurações/Configurações.md",
@@ -201,7 +202,6 @@
     "02 - Dev-Módulos/M4 - Planos de Cobrança/Planos de Cobrança.md",
     "02 - Dev-Módulos/M3 - Grupo de Automóveis/Grupo de Automóveis.md",
     "02 - Dev-Módulos/M2 - Funcionários/Funcionários.md",
-    "02 - Dev-Módulos/M1 - Autenticação/Autenticacão.md",
     "02 - Dev-Módulos/M12 - Cupons (Desafio)/Cupons.md",
     "02 - Dev-Módulos/M11 - Parceiros (Desafio)/Parceiros.md",
     "02 - Dev-Módulos/M12 - Cupons (Desafio)",
@@ -213,7 +213,6 @@
     "02 - Dev-Módulos/M8 - Taxas e Serviços",
     "02 - Dev-Módulos/M7 - Condutores",
     "02 - Dev-Módulos/M6 - Clientes",
-    "02 - Dev-Módulos/M5 - Automóveis",
     "Sem título.md",
     "01 - Planejamento/Visão geral.md",
     "Bem-vindo.md"

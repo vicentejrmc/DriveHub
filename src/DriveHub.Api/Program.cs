@@ -35,3 +35,5 @@ app.UseAuthorization();  //O que ele pode fazer?
 app.MapControllers(); //Execultar as rotas definidas dentro das classes marcadas [ApiController]
 
 app.Run();
+
+public partial class Program { } // Para permitir testes de integração com WebApplicationFactory
