@@ -37,6 +37,9 @@ namespace DriveHub.Api.Controllers
 
                 var empresa = new Empresa(dto.NomeEmpresa, cnpj);
 
+                _context.Empresas.Add(empresa);
+                await _context.SaveChangesAsync();
+
                 // REGRA DE NEGÓCIO: O primeiro usuário é sempre Administrador da empresa recém-criada.
                 var usuario = new Usuario(
                     empresa.Id,
@@ -46,7 +49,6 @@ namespace DriveHub.Api.Controllers
                     PerfilUsuario.Administrador
                 );
 
-                _context.Empresas.Add(empresa);
                 _context.Usuarios.Add(usuario);
                 await _context.SaveChangesAsync();
 
