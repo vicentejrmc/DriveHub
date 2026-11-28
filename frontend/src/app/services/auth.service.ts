@@ -18,6 +18,4 @@ export class AuthService{
   login(dto: LoginDto): Observable<AuthResponseDto>{
     return this.http.post<AuthResponseDto>(`${this.apiUrl}/login`, dto);
   }
-
-
 }
