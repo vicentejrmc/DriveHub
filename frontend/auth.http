@@ -1,0 +1,11 @@
+### Cadastro da primeira empresa (admin)
+POST http://localhost:5221/api/Auth/registrar
+Content-Type: application/json
+
+{
+  "nomeEmpresa": "DriveHub Admin",
+  "cnpj": "12345678000195",
+  "nomeUsuario": "luiz.costa",
+  "email": "luiz@drivehub.com",
+  "senha": "senha123forte"
+}
