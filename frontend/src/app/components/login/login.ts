@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -14,6 +14,7 @@ export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
 
   constructor(
+    private router: Router,
     private fb: FormBuilder,
     private authService: AuthService,
   ) {}
@@ -39,6 +40,12 @@ export class LoginComponent implements OnInit {
       this.authService.login(dadosLogin).subscribe({
         next: (response) => {
           console.log('Login realizado com sucesso!', response);
+          this.authService.salvarDadosAutenticacao(
+            response.token,
+            response.nomeUsuario,
+            response.perfil,
+          );
+          this.router.navigate(['/']);
         },
         error: (erro) => {
           console.error('Erro ao fazer login:', erro);
