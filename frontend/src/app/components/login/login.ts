@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
             response.nomeUsuario,
             response.perfil,
           );
-          this.router.navigate(['/']);
+          this.router.navigate(['/home']);
         },
         error: (erro) => {
           console.error('Erro ao fazer login:', erro);
