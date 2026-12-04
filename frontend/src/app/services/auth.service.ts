@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
 
 import { LoginDto } from '../models/login.dto';
 import { AuthResponseDto } from '../models/auth-response.dto';
@@ -11,11 +12,21 @@ import { AuthResponseDto } from '../models/auth-response.dto';
 export class AuthService {
   private apiUrl = 'http://localhost:5221/api/auth';
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   //métodos
   login(dto: LoginDto): Observable<AuthResponseDto> {
     return this.http.post<AuthResponseDto>(`${this.apiUrl}/login`, dto);
+  }
+
+  logout(): void {
+    localStorage.removeItem('drivehub_token');
+    localStorage.removeItem('drivehub_usuario');
+    localStorage.removeItem('drivehub_perfil');
+    this.router.navigate(['/']);
   }
 
   salvarDadosAutenticacao(token: string, usuario: string, perfil: string): void {
