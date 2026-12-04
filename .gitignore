@@ -37,6 +37,7 @@ bld/
 **/secrets.json
 **/*.secrets.json
 **/appsettings.*.local.json
+**/frontend/auth.http
 
 # ========================================
 # Variáveis de Ambiente
