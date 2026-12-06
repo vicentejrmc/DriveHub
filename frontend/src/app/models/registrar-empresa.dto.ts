@@ -1,3 +1,4 @@
+
 export interface RegistrarEmpresaDto{
   nomeEmpresa: string;
   cnpj: string;

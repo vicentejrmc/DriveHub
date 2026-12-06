@@ -2,16 +2,17 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environments';
 
 import { LoginDto } from '../models/login.dto';
 import { AuthResponseDto } from '../models/auth-response.dto';
-import { environment } from '../../environments/environments';
+import { RegistrarEmpresaDto } from '../models/registrar-empresa.dto';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = environment.apirl;
+  private apiUrl = environment.apiUrl;
 
   constructor(
     private http: HttpClient,
@@ -21,6 +22,10 @@ export class AuthService {
   //métodos
   login(dto: LoginDto): Observable<AuthResponseDto> {
     return this.http.post<AuthResponseDto>(`${this.apiUrl}/login`, dto);
+  }
+
+  registrar(dto: RegistrarEmpresaDto) {
+    return this.http.post<void>(`${this.apiUrl}/registrar`, dto);
   }
 
   logout(): void {

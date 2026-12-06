@@ -1,0 +1,42 @@
+<div class="registrar-container">
+  <h2>Registre a sua empresa</h2>
+
+  <form [formGroup]="formRegistro" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nomeEmpresa">Nome da Empresa </label>
+      <input
+        id="nomeEmpresa"
+        type="text"
+        formControlName="nomeEmpresa"
+        placeholder="Digite o nome da empresa"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="cnpj">Cnpj </label>
+      <input id="cnpj" type="text" formControlName="cnpj" placeholder="Digite o Cnpj da empresa" />
+    </div>
+
+    <div class="form-group">
+      <label for="nomeUsuario">Nome/Usuário </label>
+      <input
+        id="nomeUsuario"
+        type="text"
+        formControlName="nomeUsuario"
+        placeholder="Digite o nome de Usuário"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">E-mail </label>
+      <input id="email" type="email" formControlName="email" placeholder="Digite seu e-mail" />
+    </div>
+
+    <div class="form-group">
+      <label for="senha">Senha </label>
+      <input id="senha" type="password" formControlName="senha" placeholder="Digite sua senha" />
+    </div>
+
+    <button type="submit" [disabled]="formRegistro.invalid">Registrar</button>
+  </form>
+</div>
