@@ -5,12 +5,13 @@ import { Router } from '@angular/router';
 
 import { LoginDto } from '../models/login.dto';
 import { AuthResponseDto } from '../models/auth-response.dto';
+import { environment } from '../../environments/environments';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:5221/api/auth';
+  private apiUrl = environment.apirl;
 
   constructor(
     private http: HttpClient,
