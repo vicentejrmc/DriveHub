@@ -24,7 +24,13 @@
 
     <div class="form-group">
       <label for="cnpj">CNPJ</label>
-      <input id="cnpj" type="text" formControlName="cnpj" placeholder="Digite o CNPJ" />
+      <input
+        id="cnpj"
+        type="text"
+        formControlName="cnpj"
+        appCnpjMask
+        placeholder="Digite o CNPJ. Apenas números"
+      />
       @if (formRegistro.get('cnpj')?.touched && formRegistro.get('cnpj')?.errors?.['required']) {
         <span class="mensagem-erro">CNPJ é obrigatório</span>
       }

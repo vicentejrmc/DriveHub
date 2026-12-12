@@ -4,9 +4,10 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ChangeDetectorRef } from '@angular/core';
+import { CnpjMasckDirective } from '../../directives/cnpj-mask.directive';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CnpjMasckDirective],
   selector: 'app-registrar',
   styleUrl: './registrar.css',
   templateUrl: './registrar.html',
