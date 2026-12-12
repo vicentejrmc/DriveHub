@@ -1,42 +1,89 @@
 <div class="registrar-container">
   <h2>Registre a sua empresa</h2>
 
+  @if (errorMessage) {
+    <div class="alerta-erro">{{ errorMessage }}</div>
+  }
+
   <form [formGroup]="formRegistro" (ngSubmit)="onSubmit()">
     <div class="form-group">
-      <label for="nomeEmpresa">Nome da Empresa </label>
+      <label for="nomeEmpresa">Nome da Empresa</label>
       <input
         id="nomeEmpresa"
         type="text"
         formControlName="nomeEmpresa"
         placeholder="Digite o nome da empresa"
       />
+      @if (
+        formRegistro.get('nomeEmpresa')?.touched &&
+        formRegistro.get('nomeEmpresa')?.errors?.['required']
+      ) {
+        <span class="mensagem-erro">Nome da empresa é obrigatório</span>
+      }
     </div>
 
     <div class="form-group">
-      <label for="cnpj">Cnpj </label>
-      <input id="cnpj" type="text" formControlName="cnpj" placeholder="Digite o Cnpj da empresa" />
+      <label for="cnpj">CNPJ</label>
+      <input id="cnpj" type="text" formControlName="cnpj" placeholder="Digite o CNPJ" />
+      @if (formRegistro.get('cnpj')?.touched && formRegistro.get('cnpj')?.errors?.['required']) {
+        <span class="mensagem-erro">CNPJ é obrigatório</span>
+      }
     </div>
 
     <div class="form-group">
-      <label for="nomeUsuario">Nome/Usuário </label>
+      <label for="nomeUsuario">Nome/Usuário</label>
       <input
         id="nomeUsuario"
         type="text"
         formControlName="nomeUsuario"
-        placeholder="Digite o nome de Usuário"
+        placeholder="Digite o nome de usuário"
       />
+      @if (
+        formRegistro.get('nomeUsuario')?.touched &&
+        formRegistro.get('nomeUsuario')?.errors?.['required']
+      ) {
+        <span class="mensagem-erro">Nome de usuário é obrigatório</span>
+      }
     </div>
 
     <div class="form-group">
-      <label for="email">E-mail </label>
+      <label for="email">E-mail</label>
       <input id="email" type="email" formControlName="email" placeholder="Digite seu e-mail" />
+      @if (formRegistro.get('email')?.touched && formRegistro.get('email')?.errors?.['required']) {
+        <span class="mensagem-erro">E-mail é obrigatório</span>
+      }
+      @if (formRegistro.get('email')?.touched && formRegistro.get('email')?.errors?.['email']) {
+        <span class="mensagem-erro">Formato de e-mail inválido</span>
+      }
     </div>
 
     <div class="form-group">
-      <label for="senha">Senha </label>
-      <input id="senha" type="password" formControlName="senha" placeholder="Digite sua senha" />
+      <label for="senha">Senha</label>
+      <div class="senha-wrapper">
+        <input
+          id="senha"
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="senha"
+          placeholder="Digite sua senha"
+        />
+        <button
+          type="button"
+          class="btn-olho"
+          (click)="tornarSenhaVisivel()"
+          aria-label="Mostrar ou ocultar senha"
+        >
+          {{ showPassword ? '🙈' : '👁️' }}
+        </button>
+      </div>
+      @if (formRegistro.get('senha')?.touched && formRegistro.get('senha')?.errors?.['required']) {
+        <span class="mensagem-erro">Senha é obrigatória</span>
+      }
     </div>
 
-    <button type="submit" [disabled]="formRegistro.invalid">Registrar</button>
+    <div class="submit">
+      <button type="submit" [disabled]="formRegistro.invalid || isLoading">
+        {{ isLoading ? 'Processando...' : 'Registrar' }}
+      </button>
+    </div>
   </form>
 </div>

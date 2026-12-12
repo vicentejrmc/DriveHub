@@ -1,6 +1,10 @@
 <div class="login-container">
   <h2>Acessar o DriveHub</h2>
 
+  @if (errorMessage) {
+    <div class="alerta-erro">{{ errorMessage }}</div>
+  }
+
   <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
       <label for="usuario">Usuário/E-mail </label>
@@ -10,15 +14,41 @@
         formControlName="usuario"
         placeholder="Digite seu usuário ou E-mail"
       />
+      @if (usuario?.touched && usuario?.errors?.['required']) {
+        <span class="mensagem-erro">Usuário é Obrigatório</span>
+      }
     </div>
 
     <div class="form-group">
       <label for="senha">Senha </label>
-      <input id="senha" type="password" formControlName="senha" placeholder="Digite sua senha" />
+      <div class="senha-wrapper">
+        <input
+          id="senha"
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="senha"
+          placeholder="Digite sua senha"
+        />
+        <button
+          type="button"
+          class="btn-olho"
+          (click)="tornarSenhaVisivel()"
+          aria-label="Mostrar ou ocultar senha"
+        >
+          {{ showPassword ? '🙈' : '👁️' }}
+        </button>
+      </div>
+      @if (senha?.touched && senha?.errors?.['required']) {
+        <span class="mensagem-erro"> A senha é Obrigatória</span>
+      }
+      @if (senha?.touched && senha?.errors?.['minlength']) {
+        <span class="mensagem-erro"> A senha deve ter no mínimo 6 caracteres</span>
+      }
     </div>
 
     <div class="submit">
-      <button type="submit" [disabled]="loginForm.invalid">Acessar</button>
+      <button type="submit" [disabled]="loginForm.invalid || isLoading">
+        {{ isLoading ? 'Processando...' : 'Acessar' }}
+      </button>
     </div>
   </form>
 

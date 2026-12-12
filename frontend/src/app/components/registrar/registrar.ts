@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -12,11 +13,15 @@ import { ReactiveFormsModule } from '@angular/forms';
 })
 export class RegistrarComponent implements OnInit {
   formRegistro!: FormGroup;
+  errorMessage = '';
+  isLoading = false;
+  showPassword = false;
 
   constructor(
     private router: Router,
     private fb: FormBuilder,
     private authService: AuthService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -30,15 +35,27 @@ export class RegistrarComponent implements OnInit {
   }
 
   onSubmit() {
+    this.errorMessage = '';
     if (this.formRegistro.valid) {
+      this.isLoading = true;
+      this.cdr.markForCheck();
       this.authService.registrar(this.formRegistro.value).subscribe({
         next: () => {
+          this.isLoading = false;
+          this.cdr.markForCheck();
           this.router.navigate(['/']);
         },
         error: (err) => {
-          console.error('Erro no registro:', err);
+          this.isLoading = false;
+          this.cdr.markForCheck();
+          this.errorMessage = err.error?.message || 'Falha ao registrar. Tente novamente';
         },
       });
+    } else {
+      this.formRegistro.markAllAsTouched();
     }
+  }
+  tornarSenhaVisivel(): void {
+    this.showPassword = !this.showPassword;
   }
 }
