@@ -1,0 +1,11 @@
+<nav>
+  <h2>DriveHub</h2>
+  <div class="nav-info">
+    @if (nomeUsuario) {
+      <span> Bem vindo {{ nomeUsuario }}</span>
+      <button (click)="onLogout()">Sair</button>
+    } @else {
+      <span>Seja bem vindo!</span>
+    }
+  </div>
+</nav>
