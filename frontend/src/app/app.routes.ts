@@ -9,7 +9,7 @@ export const routes: Routes = [
 
   { path: 'home', component: HomeComponent, canActivate: [authGuard] },
 
-  { path: 'registrar', component: RegistrarComponent, canActivate: [authGuard] },
+  { path: 'registrar', component: RegistrarComponent },
 
   { path: '**', redirectTo: '' },
 ];
