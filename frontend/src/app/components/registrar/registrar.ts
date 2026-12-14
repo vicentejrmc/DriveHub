@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ChangeDetectorRef } from '@angular/core';
-import { CnpjMasckDirective } from '../../directives/cnpj-mask.directive';
+import { CnpjMaskDirective } from '../../directives/cnpj-mask.directive';
+import { cnpjValidador } from '../../utils/cnpj-validador';
 
 @Component({
-  imports: [ReactiveFormsModule, CnpjMasckDirective],
+  imports: [ReactiveFormsModule, CnpjMaskDirective],
   selector: 'app-registrar',
   styleUrl: './registrar.css',
   templateUrl: './registrar.html',
@@ -28,7 +29,7 @@ export class RegistrarComponent implements OnInit {
   ngOnInit(): void {
     this.formRegistro = this.fb.group({
       nomeEmpresa: ['', Validators.required],
-      cnpj: ['', Validators.required],
+      cnpj: ['', [Validators.required, cnpjValidador()]],
       nomeUsuario: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       senha: ['', Validators.required],

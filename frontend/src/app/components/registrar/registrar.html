@@ -34,6 +34,11 @@
       @if (formRegistro.get('cnpj')?.touched && formRegistro.get('cnpj')?.errors?.['required']) {
         <span class="mensagem-erro">CNPJ é obrigatório</span>
       }
+      @if (
+        formRegistro.get('cnpj')?.touched && formRegistro.get('cnpj')?.errors?.['cnpjInvalido']
+      ) {
+        <span class="mensagem-erro">CNPJ inválido</span>
+      }
     </div>
 
     <div class="form-group">

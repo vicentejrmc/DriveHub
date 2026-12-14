@@ -4,7 +4,7 @@ import { Directive, HostListener } from '@angular/core';
   selector: '[appCnpjMask]',
   standalone: true,
 })
-export class CnpjMasckDirective {
+export class CnpjMaskDirective {
   @HostListener('input', ['$event'])
   onInput(event: Event): void {
     const input = event.target as HTMLInputElement;
