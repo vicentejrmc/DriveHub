@@ -12,6 +12,8 @@ namespace DriveHub.Api.Domain.Entities
         public Senha Senha { get; private set; }
         public PerfilUsuario Perfil { get; private set; }
         public bool Ativo { get; private set; }
+        public bool PrimeiroAcesso { get; private set; } = true;
+        public Guid? FuncionarioId { get; private set; }
 
         private Usuario() { }
 
@@ -24,5 +26,8 @@ namespace DriveHub.Api.Domain.Entities
             Perfil = perfil;
             Ativo = true;
         }
+
+        public void VincularFuncionario(Guid funcionarioId) => FuncionarioId = funcionarioId;
+        public void MarcarPrimeiroAcessoConcluido() => PrimeiroAcesso = false;
     }
 }

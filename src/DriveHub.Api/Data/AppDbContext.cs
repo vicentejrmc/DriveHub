@@ -14,11 +14,13 @@ namespace DriveHub.Api.Data
 
         public DbSet<Empresa> Empresas { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<Funcionario> Funcionarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
+            //Empresa    
             modelBuilder.Entity<Empresa>()
                 .Property(e => e.Cnpj)
                 .HasConversion(
@@ -43,6 +45,17 @@ namespace DriveHub.Api.Data
             //FILTRO GLOBAL DE MULTI-TENANCY
             modelBuilder.Entity<Usuario>()
                 .HasQueryFilter(u => u.EmpresaId == CurrentEmpresaId);
+
+            //Funcionario--------
+            modelBuilder.Entity<Funcionario>()
+                .HasQueryFilter(f => f.EmpresaId == CurrentEmpresaId);
+
+            modelBuilder.Entity<Funcionario>()
+                .HasOne(f => f.Usuario)
+                .WithOne()
+                .HasForeignKey<Funcionario>(f => f.UsuarioId);
+
+
         }
     }
 
