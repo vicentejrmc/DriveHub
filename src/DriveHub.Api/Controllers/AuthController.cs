@@ -1,11 +1,10 @@
-﻿using DriveHub.Api.Data;
-using DriveHub.Api.Domain.Entities;
+﻿using DriveHub.Api.Domain.Entities;
 using DriveHub.Api.Domain.Enums;
 using DriveHub.Api.Domain.ValueObjects;
 using DriveHub.Api.DTOs.Auth;
+using DriveHub.Api.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -17,12 +16,17 @@ namespace DriveHub.Api.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IUsuarioRepository _usuarioRepository;
+        private readonly IEmpresaRepository _empresaRepository;
         private readonly IConfiguration _configuration;
 
-        public AuthController(AppDbContext context, IConfiguration configuration)
+        public AuthController(
+            IUsuarioRepository usuarioRepository,
+            IEmpresaRepository empresaRepository,
+            IConfiguration configuration)
         {
-            _context = context;
+            _usuarioRepository = usuarioRepository;
+            _empresaRepository = empresaRepository;
             _configuration = configuration;
         }
 
@@ -34,11 +38,10 @@ namespace DriveHub.Api.Controllers
                 var cnpj = new Cnpj(dto.Cnpj);
                 var email = new Email(dto.Email);
                 var senha = new Senha(dto.Senha);
-
                 var empresa = new Empresa(dto.NomeEmpresa, cnpj);
 
-                _context.Empresas.Add(empresa);
-                await _context.SaveChangesAsync();
+                await _empresaRepository.AddAsync(empresa);
+                await _usuarioRepository.SaveChangesAsync();
 
                 // REGRA DE NEGÓCIO: O primeiro usuário é sempre Administrador da empresa recém-criada.
                 var usuario = new Usuario(
@@ -49,8 +52,8 @@ namespace DriveHub.Api.Controllers
                     PerfilUsuario.Administrador
                 );
 
-                _context.Usuarios.Add(usuario);
-                await _context.SaveChangesAsync();
+                await _usuarioRepository.AddAsync(usuario);
+                await _usuarioRepository.SaveChangesAsync();
 
                 return CreatedAtAction(
                     nameof(Registrar),
@@ -60,12 +63,10 @@ namespace DriveHub.Api.Controllers
             }
             catch (ArgumentException ex)
             {
-                // Mapeia exceções de validação do Domínio (Value Objects) para HTTP 400.
                 return BadRequest(new { erro = ex.Message });
             }
             catch (Exception)
             {
-                // SEGURANÇA: Nunca expor detalhes do erro real (ex: falha de banco) para o cliente.
                 return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
             }
         }
@@ -73,17 +74,7 @@ namespace DriveHub.Api.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
-            var inputNormalizado = dto.Usuario.Trim().ToLower();
-
-            var usuariosAtivos = await _context.Usuarios
-                .AsNoTracking()
-                .IgnoreQueryFilters()
-                .Where(u => u.Ativo)
-                .ToListAsync();
-
-            var usuario = usuariosAtivos.FirstOrDefault(u =>
-                u.NomeUsuario.Equals(inputNormalizado, StringComparison.OrdinalIgnoreCase) ||
-                u.Email.Endereco.Equals(inputNormalizado, StringComparison.OrdinalIgnoreCase));
+            var usuario = await _usuarioRepository.ObterPorLoginAsync(dto.Usuario);
 
             if (usuario == null || !usuario.Senha.VerificarSenha(dto.Senha))
             {
@@ -104,8 +95,6 @@ namespace DriveHub.Api.Controllers
         [Authorize]
         public IActionResult Logout()
         {
-            // Como estamos usando JWT, o logout é feito no lado do cliente.
-            // Aqui apenas retornar uma resposta de sucesso.
             return Ok(new { mensagem = "Logout realizado com sucesso." });
         }
 
@@ -114,17 +103,13 @@ namespace DriveHub.Api.Controllers
             var jwtSettings = _configuration.GetSection("JwtSettings");
             var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JwtSettings:SecretKey"]));
             var credentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
-
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, usuario.Email.Endereco),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                
                 new Claim("EmpresaId", usuario.EmpresaId.ToString()),
-                
                 new Claim("Perfil", usuario.Perfil.ToString())
             };
-
             var token = new JwtSecurityToken(
                 issuer: jwtSettings["Issuer"],
                 audience: jwtSettings["Audience"],
@@ -132,7 +117,6 @@ namespace DriveHub.Api.Controllers
                 expires: DateTime.UtcNow.AddMinutes(Convert.ToDouble(jwtSettings["ExpirationInMinutes"])),
                 signingCredentials: credentials
             );
-
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
     }

@@ -1,4 +1,4 @@
-﻿using DriveHub.Api.Domain.Common;
+﻿using DriveHub.Api.Common;
 using DriveHub.Api.Domain.ValueObjects;
 
 namespace DriveHub.Api.Domain.Entities

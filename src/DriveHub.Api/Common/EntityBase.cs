@@ -1,4 +1,4 @@
-﻿namespace DriveHub.Api.Domain.Common
+﻿namespace DriveHub.Api.Common
 {
     public abstract class EntityBase
     {

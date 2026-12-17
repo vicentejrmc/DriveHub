@@ -4,6 +4,8 @@ using DriveHub.Api.Domain.Entities;
 using DriveHub.Api.Domain.Enums;
 using DriveHub.Api.Domain.ValueObjects;
 using DriveHub.Api.DTOs.Auth;
+using DriveHub.Api.Repositories.Implementations;
+using DriveHub.Api.Repositories.Interfaces;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -17,21 +19,16 @@ namespace DriveHub.Api.Tests.UnitTests.Controllers
         [Fact]
         public void RegistrarDadosInvalidos_DeveRetornar_400BadRequest()
         {
-            // A. Criamos as opções VAZIAS para satisfazer o construtor do AppDbContext
-            var options = new DbContextOptionsBuilder<AppDbContext>().Options;
-
-            //Mock de dependencias do AuthController (Dublês)
-            var mockContext = new Mock<AppDbContext>(options);
+            var mockUsuaioRepo = new Mock<IUsuarioRepository>();
+            var mockEmpresaRepo = new Mock<IEmpresaRepository>();
             var mockConfiguration = new Mock<IConfiguration>();
 
-            //iniciando construtor do controller com Mock
-            var controller = new AuthController(mockContext.Object, mockConfiguration.Object);
+            var controller = new AuthController(mockUsuaioRepo.Object, mockEmpresaRepo.Object, mockConfiguration.Object);
 
-            //Preparandos DTOs inválidos para o teste
             var dtoInvalido = new RegistrarEmpresaDto
             {
                 NomeEmpresa = "Empresa Teste",
-                Cnpj = "12.345.678/0001-96", // CNPJ inválido: Cálculo mod11 incorreto
+                Cnpj = "12.345.678/0001-96", 
                 NomeUsuario = "Usuario Teste",
                 Email = "teste@Teste.com",
                 Senha = "Senha123" 
@@ -76,7 +73,9 @@ namespace DriveHub.Api.Tests.UnitTests.Controllers
 
             //Mock de dependencias do AuthController (Dublês)
             var mockConfiguration = new Mock<IConfiguration>();
-            var controller = new AuthController(context, mockConfiguration.Object);
+            var usuarioRepo = new UsuarioRepository(context);
+            var empresaRepo = new EmpresaRepository(context);
+            var controller = new AuthController(usuarioRepo, empresaRepo, mockConfiguration.Object);
 
             //Preparando DTO de login com senha incorreta
             var loginDto = new LoginDto
@@ -111,7 +110,9 @@ namespace DriveHub.Api.Tests.UnitTests.Controllers
 
             // Mock da IConfiguration e instância do Controller
             var mockConfiguration = new Mock<IConfiguration>();
-            var controller = new AuthController(context, mockConfiguration.Object);
+            var usuarioRepo = new UsuarioRepository(context);
+            var empresaRepo = new EmpresaRepository(context);
+            var controller = new AuthController(usuarioRepo, empresaRepo, mockConfiguration.Object);
 
             // DTO de Login tentando acessar um usuário que NÃO existe no banco
             var loginDto = new LoginDto
@@ -168,7 +169,9 @@ namespace DriveHub.Api.Tests.UnitTests.Controllers
             mockConfiguration.Setup(c => c.GetSection("JwtSettings"))
                 .Returns(mockJwtSettingsSection.Object);
 
-            var controller = new AuthController(context, mockConfiguration.Object);
+            var usuarioRepo = new UsuarioRepository(context);
+            var empresaRepo = new EmpresaRepository(context);
+            var controller = new AuthController(usuarioRepo, empresaRepo, mockConfiguration.Object);
 
             // DTO com as credenciais EXATAS que cadastramos 
             var loginDto = new LoginDto
