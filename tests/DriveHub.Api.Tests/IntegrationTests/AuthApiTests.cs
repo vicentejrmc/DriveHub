@@ -53,7 +53,7 @@ namespace DriveHub.Api.Tests.IntegrationTests
             //validar corpo da resposta
             var content =  await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
             content.Should().ContainKey("mensagem");
-            content["mensagem"].Should().Be("Empresa e Administrador registrados com sucesso!");
+            content["mensagem"].Should().Be("Empresa e usuário registrados com sucesso.");
 
             //validar persistencia no banco de dados
             using var scope = _factory.Services.CreateScope();
