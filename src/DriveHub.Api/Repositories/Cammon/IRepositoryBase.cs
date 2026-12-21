@@ -1,6 +1,6 @@
 ﻿using DriveHub.Api.Common;
 
-namespace DriveHub.Api.Repositories.Interfaces
+namespace DriveHub.Api.Repositories.Cammon
 {
     public interface IRepositoryBase<T> where T : EntityBase
     {

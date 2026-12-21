@@ -1,38 +1,19 @@
 ﻿using DriveHub.Api.Data;
 using DriveHub.Api.Domain.Entities;
+using DriveHub.Api.Repositories.Cammon;
 using DriveHub.Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace DriveHub.Api.Repositories.Implementations
 {
-    public class UsuarioRepository : IUsuarioRepository
+    public class UsuarioRepository : RepositoryBase<Usuario>, IUsuarioRepository
     {
-        private readonly AppDbContext _context;
+        public UsuarioRepository(AppDbContext context) : base(context) { }
 
-        public UsuarioRepository(AppDbContext context)
-        {
-            _context = context;
-        }
-
-        public async Task<Usuario?> GetByIdAsync(Guid id)
-        {
-            return await _context.Usuarios.FindAsync(id);
-        }
-
-        public async Task AddAsync(Usuario entity)
-        {
-            await _context.Usuarios.AddAsync(entity);
-        }
-
-        public async Task<bool> SaveChangesAsync()
-        {
-            return await _context.SaveChangesAsync() > 0;
-        }
-
+        //Método específico deste repositório
         public async Task<Usuario?> ObterPorLoginAsync(string login)
         {
             var inputNormalizado = login.Trim().ToLower();
-
             return await _context.Usuarios
                 .AsNoTracking()
                 .IgnoreQueryFilters()

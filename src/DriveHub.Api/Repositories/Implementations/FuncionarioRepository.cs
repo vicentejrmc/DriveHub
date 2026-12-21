@@ -1,36 +1,16 @@
 ﻿using DriveHub.Api.Data;
 using DriveHub.Api.Domain.Entities;
+using DriveHub.Api.Repositories.Cammon;
 using DriveHub.Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace DriveHub.Api.Repositories.Implementations
 {
-    public class FuncionarioRepository : IFuncionarioRepository
+    public class FuncionarioRepository : RepositoryBase<Funcionario>, IFuncionarioRepository
     {
-        private readonly AppDbContext _context;
+        public FuncionarioRepository(AppDbContext context) : base(context) { }
 
-        public FuncionarioRepository(AppDbContext context)
-        {
-            _context = context;
-        }
-
-        public async Task<Funcionario?> GetByIdAsync(Guid id)
-        {
-            return await _context.Funcionarios
-                .Include(f => f.Usuario)
-                .FirstOrDefaultAsync(f => f.Id == id);
-        }
-
-        public async Task AddAsync(Funcionario entity)
-        {
-            await _context.Funcionarios.AddAsync(entity);
-        }
-
-        public async Task<bool> SaveChangesAsync()
-        {
-            return await _context.SaveChangesAsync() > 0;
-        }
-
+        //Métodos específicos deste repositório
         public async Task<List<Funcionario>> ObterTodosPorEmpresaAsync(Guid empresaId)
         {
             return await _context.Funcionarios

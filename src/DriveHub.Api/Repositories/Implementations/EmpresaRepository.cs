@@ -1,34 +1,16 @@
 ﻿using DriveHub.Api.Data;
 using DriveHub.Api.Domain.Entities;
+using DriveHub.Api.Repositories.Cammon;
 using DriveHub.Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace DriveHub.Api.Repositories.Implementations
 {
-    public class EmpresaRepository : IEmpresaRepository
+    public class EmpresaRepository : RepositoryBase<Empresa>, IEmpresaRepository
     {
-        private readonly AppDbContext _context;
+        public EmpresaRepository(AppDbContext context) : base(context) { }
 
-        public EmpresaRepository(AppDbContext context)
-        {
-            _context = context;
-        }
-
-        public async Task<Empresa?> GetByIdAsync(Guid id)
-        {
-            return await _context.Empresas.FindAsync(id);
-        }
-
-        public async Task AddAsync(Empresa entity)
-        {
-            await _context.Empresas.AddAsync(entity);
-        }
-
-        public async Task<bool> SaveChangesAsync()
-        {
-            return await _context.SaveChangesAsync() > 0;
-        }
-
+        //Método específico deste repositório
         public async Task<Empresa?> ObterPorCnpjAsync(string cnpj)
         {
             return await _context.Empresas
@@ -37,4 +19,3 @@ namespace DriveHub.Api.Repositories.Implementations
         }
     }
 }
-

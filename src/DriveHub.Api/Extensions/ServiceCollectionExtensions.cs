@@ -16,6 +16,7 @@ namespace DriveHub.Api.Extensions
 
             //Services
             services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IFuncionarioService, FuncionarioService>();
 
             return services;
         }
