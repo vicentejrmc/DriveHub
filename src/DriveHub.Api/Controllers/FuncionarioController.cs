@@ -6,6 +6,8 @@ using System.Diagnostics;
 
 namespace DriveHub.Api.Controllers
 {
+    [Route("api/[controller]")]
+    [ApiController]
     public class FuncionarioController : ControllerBase
     {
         private readonly IFuncionarioService _funcionarioService;
