@@ -2,7 +2,7 @@
 
 namespace DriveHub.Api.DTOs.Funcionario
 {
-    public class FuncionarioCadastradoResponseDto
+    public class FuncionarioRegistradoResponseDto
     {
         public string Nome { get; set; }
         public string Email { get; set; }

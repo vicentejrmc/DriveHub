@@ -25,7 +25,7 @@ namespace DriveHub.Api.Services.Implementation
             _empresaRepository = empresaRepository;
         }
 
-        public async Task<FuncionarioCadastradoResponseDto> RegistrarAsync(RegistrarFuncionarioDto dto, Guid empresaId)
+        public async Task<FuncionarioRegistradoResponseDto> RegistrarAsync(RegistrarFuncionarioDto dto, Guid empresaId)
         {
             var empresa = await _empresaRepository.GetByIdAsync(empresaId);
             if (empresa == null)
@@ -70,7 +70,7 @@ namespace DriveHub.Api.Services.Implementation
 
             await _usuarioRepository.SaveChangesAsync();
 
-            return new FuncionarioCadastradoResponseDto
+            return new FuncionarioRegistradoResponseDto
             {
                 Nome = funcionario.Nome,
                 Email = email.Endereco,

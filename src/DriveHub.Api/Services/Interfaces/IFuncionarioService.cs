@@ -4,6 +4,6 @@ namespace DriveHub.Api.Services.Interfaces
 {
     public interface IFuncionarioService
     {
-        Task<FuncionarioCadastradoResponseDto> RegistrarAsync(RegistrarFuncionarioDto dto, Guid empresaId);
+        Task<FuncionarioRegistradoResponseDto> RegistrarAsync(RegistrarFuncionarioDto dto, Guid empresaId);
     }
 }
