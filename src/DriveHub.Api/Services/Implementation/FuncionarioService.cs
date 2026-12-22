@@ -51,7 +51,8 @@ namespace DriveHub.Api.Services.Implementation
                 nomeUsuarioGerado,
                 email,
                 senha,
-                PerfilUsuario.Funcionario
+                PerfilUsuario.Funcionario,
+                primeiroAcesso: true // Explicito, embora já seja true por padrão no registro de novo usuario.
             );
 
             var funcionario = new Funcionario(
@@ -61,6 +62,8 @@ namespace DriveHub.Api.Services.Implementation
                 empresaId,
                 usuario.Id
             );
+
+            usuario.VincularFuncionario(funcionario.Id);
 
             await _usuarioRepository.AddAsync(usuario);
             await _funcionarioRepository.AddAsync(funcionario);

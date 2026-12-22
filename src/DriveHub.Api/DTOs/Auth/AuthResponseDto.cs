@@ -17,5 +17,6 @@
         //Para o front-end saber o que exibir de acord com o perfil do usuário, 
         //ex: "Administrador", "Usuário Comum", etc.
         public string Perfil { get; set; }
+        public bool PrimeiroAcesso { get; set; }
     }
 }

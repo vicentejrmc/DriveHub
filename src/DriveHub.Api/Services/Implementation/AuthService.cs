@@ -6,7 +6,6 @@ using DriveHub.Api.Repositories.Interfaces;
 using DriveHub.Api.Services.Interfaces;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
-using System.Net;
 using System.Security.Claims;
 using System.Text;
 
@@ -42,7 +41,8 @@ namespace DriveHub.Api.Services.Implementation
                 dto.NomeUsuario,
                 email,
                 senha,
-                PerfilUsuario.Administrador
+                PerfilUsuario.Administrador,
+                primeiroAcesso: false
                 );
 
             await _empresaRepository.AddAsync(empresa);
@@ -69,8 +69,28 @@ namespace DriveHub.Api.Services.Implementation
             {
                 Token = token,
                 NomeUsuario = usuario.NomeUsuario,
-                Perfil = usuario.Perfil.ToString()
+                Perfil = usuario.Perfil.ToString(),
+                PrimeiroAcesso = usuario.PrimeiroAcesso
             };
+        }
+
+        public async Task TrocarSenhaAsync(Guid usuarioId, TrocarSenhaDto dto)
+        {
+            var usuario = await _usuarioRepository.GetByIdAsync(usuarioId);
+
+            if(usuario == null) { throw new ArgumentException("Usuario não encontrato."); }
+
+            if (!usuario.Senha.VerificarSenha(dto.SenhaAtual))
+            {
+                throw new UnauthorizedAccessException("A senha atual está incorreta.");
+            }
+
+            var novaSenha = new Senha(dto.NovaSenha);
+
+            usuario.AtualizarSenha(novaSenha);
+            usuario.MarcarPrimeiroAcessoConcluido();
+
+            await _usuarioRepository.SaveChangesAsync();
         }
 
         private string GerarTokenJwt(Usuario usuario) 
@@ -81,6 +101,7 @@ namespace DriveHub.Api.Services.Implementation
 
             var claims = new[]
             {
+                new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.Sub, usuario.Email.Endereco),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new Claim("EmpresaId", usuario.EmpresaId.ToString()),

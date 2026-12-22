@@ -17,7 +17,13 @@ namespace DriveHub.Api.Domain.Entities
 
         private Usuario() { }
 
-        public Usuario(Guid empresaId, string nomeUsuario, Email email, Senha senhaHash, PerfilUsuario perfil)
+        public Usuario(
+            Guid empresaId, 
+            string nomeUsuario, 
+            Email email, Senha senhaHash, 
+            PerfilUsuario perfil, 
+            bool primeiroAcesso = true
+        )
         {
             EmpresaId = empresaId;
             NomeUsuario = nomeUsuario;
@@ -25,9 +31,15 @@ namespace DriveHub.Api.Domain.Entities
             Senha = senhaHash;
             Perfil = perfil;
             Ativo = true;
+            PrimeiroAcesso = primeiroAcesso;
         }
 
         public void VincularFuncionario(Guid funcionarioId) => FuncionarioId = funcionarioId;
         public void MarcarPrimeiroAcessoConcluido() => PrimeiroAcesso = false;
+
+        public void AtualizarSenha(Senha novaSenha)
+        {
+            Senha = novaSenha;
+        }
     }
 }

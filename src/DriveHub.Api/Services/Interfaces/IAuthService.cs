@@ -7,5 +7,6 @@ namespace DriveHub.Api.Services.Interfaces
     {
         Task<Usuario> RegistrarAsync(RegistrarEmpresaDto dto);
         Task<AuthResponseDto> LoginAsync(LoginDto dto);
+        Task TrocarSenhaAsync(Guid usuarioId, TrocarSenhaDto dto);
     }
 }
