@@ -80,5 +80,86 @@ namespace DriveHub.Api.Services.Implementation
                 Salario = funcionario.Salario
             };
         }
+
+        public async Task<List<FuncionarioResponseDto>> ListarAsync(Guid empresaId, Guid usuarioLogadoId, PerfilUsuario perfil)
+        {
+            var funcionarios = await _funcionarioRepository.ObterTodosPorEmpresaAsync(empresaId);
+            
+            //REGRA: Funcionário só vê a si mesmo.
+            if(perfil == PerfilUsuario.Funcionario)
+                funcionarios = funcionarios.Where(f => f.UsuarioId == usuarioLogadoId).ToList();
+
+
+            return funcionarios.Select(f => new FuncionarioResponseDto
+            {
+                Id = f.Id,
+                Nome = f.Nome,
+                Email = f.Usuario.Email.Endereco,
+                DataAdmissao = f.DataAdmissao,
+                Salario = f.Salario,
+                Ativo = f.Ativo
+            }).ToList();
+        }
+
+        public async Task<FuncionarioResponseDto> ObterPorIdAsync(Guid id, Guid empresaId, Guid usuarioLogadoId, PerfilUsuario perfil)
+        {
+            var funcionario = await _funcionarioRepository.GetByIdAsync(id);
+
+            if (funcionario == null || funcionario.EmpresaId != empresaId)
+            {
+                throw new ArgumentException("Funcionário não encontrado ou não pertence à sua empresa.");
+            }
+
+            // REGRA DE SEGURANÇA: Funcionário não pode ver dados de outro funcionário
+            if (perfil == PerfilUsuario.Funcionario && funcionario.UsuarioId != usuarioLogadoId)
+            {
+                throw new UnauthorizedAccessException("Você não tem permissão para ver este funcionário.");
+            }
+
+            return new FuncionarioResponseDto
+            {
+                Id = funcionario.Id,
+                Nome = funcionario.Nome,
+                Email = funcionario.Usuario.Email.Endereco,
+                DataAdmissao = funcionario.DataAdmissao,
+                Salario = funcionario.Salario,
+                Ativo = funcionario.Ativo
+            };
+        }
+
+        public async Task EditarAsync(Guid id, EditarFuncionarioDto dto, Guid empresaId, Guid usuarioLogadoId, PerfilUsuario perfil)
+        {
+            var funcionario = await _funcionarioRepository.GetByIdAsync(id);
+
+            if (funcionario == null || funcionario.EmpresaId != empresaId)
+            {
+                throw new ArgumentException("Funcionário não encontrado ou não pertence à sua empresa.");
+            }
+
+            // REGRA DE SEGURANÇA: Funcionário só pode editar a si mesmo
+            if (perfil == PerfilUsuario.Funcionario && funcionario.UsuarioId != usuarioLogadoId)
+            {
+                throw new UnauthorizedAccessException("Você não tem permissão para editar este funcionário.");
+            }
+
+            // APLICAÇÃO DA LÓGICA DE DOMÍNIO
+            if (perfil == PerfilUsuario.Funcionario)
+            {
+                // Funcionário só pode mudar o nome
+                funcionario.AtualizarNome(dto.Nome);
+            }
+            else
+            {
+                // Admin pode mudar tudo (validamos se os campos nullable foram preenchidos)
+                if (!dto.DataAdmissao.HasValue || !dto.Salario.HasValue)
+                {
+                    throw new ArgumentException("Admin deve preencher Data de Admissão e Salário.");
+                }
+                funcionario.AtualizarDados(dto.Nome, dto.DataAdmissao.Value, dto.Salario.Value);
+            }
+
+            await _funcionarioRepository.SaveChangesAsync();
+        }
+
     }
 }

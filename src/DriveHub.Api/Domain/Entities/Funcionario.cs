@@ -25,5 +25,25 @@ namespace DriveHub.Api.Domain.Entities
 
         public void Ativar() => Ativo = true;
         public void Desativar() => Ativo = false;
+
+        public void AtualizarNome(string nome)
+        {
+            if (string.IsNullOrWhiteSpace(nome))
+            {
+                throw new ArgumentException("O nome não pode ser fazil");
+
+                Nome = nome;
+            }
+        }
+
+        public void AtualizarDados(string nome, DateTime data, decimal salario)
+        {
+            if (string.IsNullOrWhiteSpace(nome))
+                throw new ArgumentException("O nome não pode ser vazio");
+
+            if (salario < 0)
+                throw new ArithmeticException("O salário não pode ser nagativo,");
+        }
+
     }
 }
