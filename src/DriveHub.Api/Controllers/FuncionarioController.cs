@@ -27,7 +27,7 @@ namespace DriveHub.Api.Controllers
                 var empresaIdClaim = User.FindFirst("EmpresaId");
                 if (empresaIdClaim == null)
                 {
-                    return Unauthorized(new { erro = "Empresa não indentificada no token." });
+                    return Unauthorized(new { erro = "Empresa não identificada no token." });
                 }
 
                 var empresaId = Guid.Parse(empresaIdClaim.Value);
@@ -40,11 +40,107 @@ namespace DriveHub.Api.Controllers
             {
                 return BadRequest(new { erro = ex.Message });
             }
-            catch (InvalidOperationException ex) 
+            catch (InvalidOperationException ex)
             {
                 return Conflict(new { erro = ex.Message });
             }
             catch (Exception)
+            {
+                return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
+            }
+        }
+
+
+        [HttpGet]
+        [Authorize]
+        public async Task<IActionResult> Listar()
+        {
+            var dadosEmpresa = ObterDadosDoToken();
+
+            if (dadosEmpresa.EmpresaId == null || dadosEmpresa.UsuarioId == null || dadosEmpresa.Perfil == null)
+            {
+                return Unauthorized(new { erro = "Empresa não identificada no token." });
+            }
+
+            var funcionarios = await _funcionarioService.ListarAsync(
+                dadosEmpresa.EmpresaId.Value,
+                dadosEmpresa.UsuarioId.Value,
+                dadosEmpresa.Perfil.Value
+                );
+
+            return Ok(funcionarios);
+
+        }
+
+
+        [HttpGet("{id:guid}")]
+        [Authorize]
+        public async Task<IActionResult> ObterPorId(Guid id)
+        {
+            try
+            {
+                var dadosFuncionario = ObterDadosDoToken();
+
+                if (dadosFuncionario.EmpresaId == null || dadosFuncionario.UsuarioId == null || dadosFuncionario.Perfil == null)
+                {
+                    return Unauthorized(new { erro = "Empresa não identificada no token." });
+                }
+
+                var funcionario = await _funcionarioService.ObterPorIdAsync(
+                    id,
+                    dadosFuncionario.EmpresaId.Value,
+                    dadosFuncionario.UsuarioId.Value,
+                    dadosFuncionario.Perfil.Value
+                    );
+
+                return Ok(funcionario);
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(new { erro = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid();
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
+            }
+        }
+
+        [HttpPut("{id:guid}")]
+        [Authorize]
+        public async Task<IActionResult> Editar(Guid id, [FromBody] EditarFuncionarioDto dto) 
+        {
+            try
+            {
+                var dadosFuncionario = ObterDadosDoToken();
+
+                if (dadosFuncionario.EmpresaId == null || dadosFuncionario.UsuarioId == null || dadosFuncionario.Perfil == null)
+                {
+                    return Unauthorized(new { erro = "Empresa não identificada no token." });
+                }
+
+                await _funcionarioService.EditarAsync(
+                    id,
+                    dto,
+                    dadosFuncionario.EmpresaId.Value,
+                    dadosFuncionario.UsuarioId.Value,
+                    dadosFuncionario.Perfil.Value
+                    );
+
+                return Ok(new { mensagem = "Funcionario atualizado com sucesso." });
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(new { erro = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid();
+            }
+            catch (Exception ex)
             {
                 return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
             }
