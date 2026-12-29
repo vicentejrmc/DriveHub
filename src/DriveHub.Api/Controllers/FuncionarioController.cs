@@ -116,9 +116,7 @@ namespace DriveHub.Api.Controllers
                 var dadosFuncionario = ObterDadosDoToken();
 
                 if (dadosFuncionario.EmpresaId == null || dadosFuncionario.UsuarioId == null || dadosFuncionario.Perfil == null)
-                {
                     return Unauthorized(new { erro = "Empresa não identificada no token." });
-                }
 
                 await _funcionarioService.EditarAsync(
                     id,
@@ -144,6 +142,108 @@ namespace DriveHub.Api.Controllers
             }
         }
 
+        [HttpPatch("{id:guid}/desativar")]
+        [Authorize]
+        public async Task<IActionResult> Desativar(Guid id)
+        {
+            try
+            {
+                var dadosFuncionario = ObterDadosDoToken();
+
+                if (dadosFuncionario.EmpresaId == null || dadosFuncionario.Perfil == null)
+                    return Unauthorized(new { erro = "Dados não identificados no token." });
+
+                await _funcionarioService.DesativarAsync(
+                    id,
+                    dadosFuncionario.EmpresaId.Value,
+                    dadosFuncionario.Perfil.Value
+                );
+
+                return Ok(new { mensagem = "Funcionario desativado com sucesso." });
+            }
+            catch(ArgumentException ex)
+            {
+                return NotFound(new { erro = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
+            }
+        }
+
+        [HttpPatch("{id:guid}/ativar")]
+        [Authorize]
+        public async Task<IActionResult> Ativar(Guid id)
+        {
+            try
+            {
+                var dadosFuncionario = ObterDadosDoToken();
+
+                if (dadosFuncionario.EmpresaId == null || dadosFuncionario.Perfil == null)
+                    return Unauthorized(new { erro = "Dados não identificados no token." });
+
+                await _funcionarioService.AtivarAsync(
+                    id,
+                    dadosFuncionario.EmpresaId.Value,
+                    dadosFuncionario.Perfil.Value
+                );
+
+                return Ok(new { mensagem = "Funcionario ativado com sucesso." });
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(new { erro = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
+            }
+        }
+
+        [HttpDelete("{id:guid}")]
+        [Authorize]
+        public async Task<IActionResult> Excluir(Guid id) 
+        {
+            try
+            {
+                var dadosFuncionario = ObterDadosDoToken();
+
+                if (dadosFuncionario.EmpresaId == null || dadosFuncionario.Perfil == null)
+                    return Unauthorized(new { erro = "Dados não identificados no token." });
+
+                await _funcionarioService.ExcluirAsync(
+                    id,
+                    dadosFuncionario.EmpresaId.Value,
+                    dadosFuncionario.Perfil.Value
+                );
+
+                return Ok(new { mensagem = "Funcionario Excluído com sucesso." });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { erro = ex.Message });
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(new { erro = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
+            }
+        }
 
 
         //Helper: Listar ObterPorId e Editar
