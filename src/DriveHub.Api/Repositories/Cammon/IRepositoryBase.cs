@@ -7,5 +7,6 @@ namespace DriveHub.Api.Repositories.Cammon
         Task<T?> GetByIdAsync(Guid id);
         Task AddAsync(T entity);
         Task<bool> SaveChangesAsync();
+        void Remove(T entity);
     }
 }

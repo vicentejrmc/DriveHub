@@ -50,7 +50,6 @@ namespace DriveHub.Api.Controllers
             }
         }
 
-
         [HttpGet]
         [Authorize]
         public async Task<IActionResult> Listar()
@@ -71,7 +70,6 @@ namespace DriveHub.Api.Controllers
             return Ok(funcionarios);
 
         }
-
 
         [HttpGet("{id:guid}")]
         [Authorize]
@@ -145,6 +143,8 @@ namespace DriveHub.Api.Controllers
                 return StatusCode(500, new { erro = "Ocorreu um erro interno no servidor." });
             }
         }
+
+
 
         //Helper: Listar ObterPorId e Editar
         private (Guid? EmpresaId, Guid? UsuarioId, PerfilUsuario? Perfil) ObterDadosDoToken()

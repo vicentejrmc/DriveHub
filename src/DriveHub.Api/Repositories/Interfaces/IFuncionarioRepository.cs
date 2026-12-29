@@ -7,5 +7,7 @@ namespace DriveHub.Api.Repositories.Interfaces
     {
         Task<List<Funcionario>> ObterTodosPorEmpresaAsync(Guid empresaId);
         Task<Funcionario?> ObterPorUsuarioIdAsync (Guid usuarioId);
+        //Método stub para validar aluguel em aberto
+        Task<bool> PossuiAluguelEmAberto(Guid funcionarioId);
     }
 }

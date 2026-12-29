@@ -29,20 +29,21 @@ namespace DriveHub.Api.Domain.Entities
         public void AtualizarNome(string nome)
         {
             if (string.IsNullOrWhiteSpace(nome))
-            {
-                throw new ArgumentException("O nome não pode ser fazil");
+                throw new ArgumentException("O nome não pode ser vazio.");
 
-                Nome = nome;
-            }
+            Nome = nome;
         }
 
-        public void AtualizarDados(string nome, DateTime data, decimal salario)
+        public void AtualizarDados(string nome, decimal salario)
         {
             if (string.IsNullOrWhiteSpace(nome))
-                throw new ArgumentException("O nome não pode ser vazio");
+                throw new ArgumentException("O nome não pode ser vazio.");
 
             if (salario < 0)
-                throw new ArithmeticException("O salário não pode ser nagativo,");
+                throw new ArithmeticException("O salário não pode ser negativo.");
+
+            Nome = nome;
+            Salario = salario;
         }
 
     }

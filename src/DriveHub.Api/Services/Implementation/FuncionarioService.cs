@@ -151,15 +151,65 @@ namespace DriveHub.Api.Services.Implementation
             else
             {
                 // Admin pode mudar tudo (validamos se os campos nullable foram preenchidos)
-                if (!dto.DataAdmissao.HasValue || !dto.Salario.HasValue)
+                if (!dto.Salario.HasValue)
                 {
-                    throw new ArgumentException("Admin deve preencher Data de Admissão e Salário.");
+                    throw new ArgumentException("Admin deve preencher o Salário.");
                 }
-                funcionario.AtualizarDados(dto.Nome, dto.DataAdmissao.Value, dto.Salario.Value);
+                funcionario.AtualizarDados(dto.Nome, dto.Salario.Value);
             }
 
             await _funcionarioRepository.SaveChangesAsync();
         }
 
+        public async Task DesativarAsync(Guid id, Guid empresaId, PerfilUsuario perfil)
+        {
+            var funcionario = await _funcionarioRepository.GetByIdAsync(id);
+
+            if (funcionario == null || funcionario.EmpresaId != empresaId)
+                throw new ArgumentException("Funcionario não encontrado ou não pertence à sua empresa.");
+
+            if (perfil != PerfilUsuario.Administrador)
+                throw new UnauthorizedAccessException("O usuario logado não possui permissão.");
+
+            funcionario.Desativar();
+
+            await _funcionarioRepository.SaveChangesAsync();
+
+        }
+
+        public async Task AtivarAsync(Guid id, Guid empresaId, PerfilUsuario perfil)
+        {
+            var funcionario = await _funcionarioRepository.GetByIdAsync(id);
+
+            if (funcionario == null || funcionario.EmpresaId != empresaId)
+                throw new ArgumentException("Funcionario não encontrado ou não pertence à sua empresa.");
+
+            if (perfil != PerfilUsuario.Administrador)
+                throw new UnauthorizedAccessException("O usuario logado não possui permissão.");
+
+            funcionario.Ativar();
+
+            await _funcionarioRepository.SaveChangesAsync();
+        }
+
+        public async Task ExcluirAsync(Guid id, Guid empresaId, PerfilUsuario perfil)
+        {
+            var funcionario = await _funcionarioRepository.GetByIdAsync(id);
+
+            if (funcionario == null || funcionario.EmpresaId != empresaId)
+                throw new ArgumentException("Funcionario não encontrado ou não pertence à sua empresa.");
+
+            if (perfil != PerfilUsuario.Administrador)
+                throw new UnauthorizedAccessException("O usuario logado não possui permissão.");
+
+            var temAluguel = await _funcionarioRepository.PossuiAluguelEmAberto(funcionario.Id);
+
+            if (temAluguel)
+                throw new InvalidOperationException("Funcionario possui aluguel em aberto.");
+
+            _funcionarioRepository.Remove(funcionario);
+
+            await _funcionarioRepository.SaveChangesAsync();
+        }
     }
 }

@@ -27,5 +27,10 @@ namespace DriveHub.Api.Repositories.Cammon
         {
             return await _context.SaveChangesAsync() > 0;
         }
+
+        public void Remove(T entity)
+        {
+            _context.Set<T>().Remove(entity);
+        }
     }
 }

@@ -25,5 +25,12 @@ namespace DriveHub.Api.Repositories.Implementations
                 .Include(f => f.Usuario)
                 .FirstOrDefaultAsync(f => f.UsuarioId == usuarioId);
         }
+
+        public async Task<bool> PossuiAluguelEmAberto(Guid funcionario)
+        {
+            //Lógica será implementado quando M9 (Alugueis estiver pronto)
+            //Por hora retorna falso para permitir exclusão
+            return await Task.FromResult(false);
+        }
     }
 }
